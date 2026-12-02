@@ -4,17 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.6.3] - 2026-11-30
+
 ### Added
+
+- **iOS:** Added support for Croatian (`OndatoSupportedLanguage.HR`), Slovenian (`OndatoSupportedLanguage.SL`) and Portuguese (Portugal) (`OndatoSupportedLanguage.PT_PT`, language code `pt-PT`) languages.
 
 ### Changed
 
+- **Android:** [Updated native SDK to v3.6.3](https://github.com/ondato/ondato-sdk-android/releases/tag/3.6.3).
+- **iOS:** [Updated native SDK to v3.6.3](https://github.com/ondato/ondato-sdk-ios/releases/tag/3.6.3).
+
 ### Fixed
 
-### Removed
-
-### Deprecated
-
-### Security
+- **iOS:** Rejects a second identification start with `FLOW_IN_PROGRESS` while another flow is active, instead of replacing the active flow's promise callbacks.
 
 ## [3.6.0] - 2026-11-04
 

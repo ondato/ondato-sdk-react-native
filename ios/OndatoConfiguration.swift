@@ -52,6 +52,7 @@ struct OndatoConfiguration {
     case "et": language = .ET
     case "fi": language = .FI
     case "fr": language = .FR
+    case "hr": language = .HR
     case "hu": language = .HU
     case "it": language = .IT
     case "ko": language = .KR
@@ -64,6 +65,7 @@ struct OndatoConfiguration {
     case "ro": language = .RO
     case "ru": language = .RU
     case "sk": language = .SK
+    case "sl": language = .SL
     case "sq": language = .SQ
     case "sv": language = .SV
     case "th": language = .TH

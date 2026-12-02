@@ -80,7 +80,7 @@ Install the required dependencies:
 
 ```bash
 npx expo install expo-build-properties
-yarn add https://github.com/ondato/ondato-sdk-react-native/releases/download/3.6.0/osrn-v3.6.0.tgz
+yarn add https://github.com/ondato/ondato-sdk-react-native/releases/download/3.6.3/osrn-v3.6.3.tgz
 ```
 
 > [!IMPORTANT]
@@ -309,9 +309,9 @@ await startIdentification({
 ### Installation
 
 ```sh
-yarn add https://github.com/ondato/ondato-sdk-react-native/releases/download/3.6.0/osrn-v3.6.0.tgz
+yarn add https://github.com/ondato/ondato-sdk-react-native/releases/download/3.6.3/osrn-v3.6.3.tgz
 # or
-npm install https://github.com/ondato/ondato-sdk-react-native/releases/download/3.6.0/osrn-v3.6.0.tgz
+npm install https://github.com/ondato/ondato-sdk-react-native/releases/download/3.6.3/osrn-v3.6.3.tgz
 ```
 
 > [!IMPORTANT]
@@ -1108,11 +1108,11 @@ To find the full list of available string keys to override, please refer to the 
     ```groovy
     dependencies {
       // ... other dependencies
-      implementation("com.kyc.ondato:screen-recorder:3.6.2")
+      implementation("com.kyc.ondato:screen-recorder:3.6.3")
       // and/or
-      implementation("com.kyc.ondato:nfc-reader:3.6.2")
+      implementation("com.kyc.ondato:nfc-reader:3.6.3")
       // and/or
-      implementation("com.kyc.ondato:document-autoresolver:3.6.2")
+      implementation("com.kyc.ondato:document-autoresolver:3.6.3")
     }
     ```
 3.  Permissions are handled automatically via Manifest Merge.
@@ -1122,11 +1122,11 @@ To find the full list of available string keys to override, please refer to the 
 1.  Add the relevant pods to your `Podfile`:
     ```ruby
     # Podfile
-    pod 'OndatoNFC', '= 3.6.1'
+    pod 'OndatoNFC', '= 3.6.3'
     # and/or
-    pod 'OndatoAutocapture', '= 3.6.1'
+    pod 'OndatoAutocapture', '= 3.6.3'
     # and/or
-    pod 'OndatoScreenRecorder', '= 3.6.1'
+    pod 'OndatoScreenRecorder', '= 3.6.3'
     ```
 2.  Add the necessary permissions to your `Info.plist`:
     ```xml
@@ -1323,6 +1323,7 @@ These errors occur when the SDK **fails to start**. In these cases, the `startId
 | Error Code         | Description                                                                                                       |
 | :----------------- | :---------------------------------------------------------------------------------------------------------------- |
 | `CONFIG_ERROR`     | Provided configuration is invalid (e.g., empty `identityVerificationId` or malformed `appearance` JSON).          |
+| `FLOW_IN_PROGRESS` | An identification flow is already in progress. Wait for it to finish before starting another flow.               |
 | `UI_NOT_AVAILABLE` | The bridge could not find a base UI component (Activity on Android or View Controller on iOS) to present the SDK. |
 
 ---

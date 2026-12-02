@@ -5,6 +5,7 @@ import React
 @objc public class OndatoLogic: NSObject {
   private var resolve: RCTPromiseResolveBlock?
   private var reject: RCTPromiseRejectBlock?
+  private var identificationInProgress = false
   
   @objc public func startIdentification(
     config: NSDictionary,
@@ -12,11 +13,20 @@ import React
     reject: @escaping RCTPromiseRejectBlock
   ) {
     DispatchQueue.main.async {
+      guard !self.identificationInProgress else {
+        reject("FLOW_IN_PROGRESS", "An identification flow is already in progress", nil)
+        return
+      }
+
+      self.identificationInProgress = true
+      self.resolve = resolve
+      self.reject = reject
+
       let conf: OndatoConfiguration
       do {
         conf = try OndatoConfiguration.fromDictionary(config)
       } catch {
-        reject("CONFIG_ERROR", "Failed to parse config: \(error.localizedDescription)", error)
+        self.rejectStart(code: "CONFIG_ERROR", message: "Failed to parse config: \(error.localizedDescription)", error: error)
         return
       }
       
@@ -48,7 +58,7 @@ import React
       if let appearance = conf.appearance {
         // 1. Try to convert string to Data
         guard let appearanceData = appearance.data(using: .utf8) else {
-          reject("CONFIG_ERROR", "Failed to convert appearance JSON string to Data", nil)
+          self.rejectStart(code: "CONFIG_ERROR", message: "Failed to convert appearance JSON string to Data")
           return
         }
         
@@ -56,7 +66,7 @@ import React
         do {
           try Ondato.sdk.setWhitelabel(appearanceData)
         } catch {
-          reject("CONFIG_ERROR", "Failed to set appearance: \(error.localizedDescription)", error)
+          self.rejectStart(code: "CONFIG_ERROR", message: "Failed to set appearance: \(error.localizedDescription)", error: error)
           return
         }
       }
@@ -71,7 +81,7 @@ import React
       
       // Present view controller
       guard let root = RCTPresentedViewController() else {
-        reject("UI_NOT_AVAILABLE", "No presented view controller found", nil)
+        self.rejectStart(code: "UI_NOT_AVAILABLE", message: "No presented view controller found")
         return
       }
       
@@ -80,9 +90,6 @@ import React
       Ondato.sdk.delegate = self
       
       root.present(sdkVC, animated: true, completion: nil)
-      
-      self.resolve = resolve
-      self.reject = reject
     }
   }
   
@@ -105,7 +112,23 @@ extension OndatoLogic: OndatoFlowDelegate {
   }
   
   private func finish(with result: [String: Any]) {
-    resolve?(result)
+    DispatchQueue.main.async {
+      guard self.identificationInProgress else { return }
+
+      let resolve = self.resolve
+      self.clearIdentification()
+      resolve?(result)
+    }
+  }
+
+  private func rejectStart(code: String, message: String, error: Error? = nil) {
+    let reject = self.reject
+    clearIdentification()
+    reject?(code, message, error)
+  }
+
+  private func clearIdentification() {
+    identificationInProgress = false
     resolve = nil
     reject = nil
   }

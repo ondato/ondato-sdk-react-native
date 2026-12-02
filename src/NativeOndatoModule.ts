@@ -23,7 +23,7 @@ export type Language =
   | 'lv'
   | 'nl'
   | 'pl'
-  | 'pt-PT' // Android only; iOS falls back to pt-BR
+  | 'pt-PT'
   | 'pt-BR'
   | 'ro'
   | 'ru'
